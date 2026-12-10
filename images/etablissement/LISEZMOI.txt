@@ -1,0 +1,13 @@
+Photos de la page « L'établissement »
+
+Déposez ici les 6 photos, avec exactement ces noms (en minuscules) :
+  facade.jpg   (sert aussi de grande photo de fond du bandeau)
+  cour.jpg
+  classe.jpg
+  cdi.jpg
+  cantine.jpg
+  gymnase.jpg
+
+Pour changer une photo : remplacez le fichier en gardant le même nom.
+Tant qu'une photo manque, la page affiche un cadre gris « Image à venir ».
+Conseil : des photos au format paysage, d'environ 1600 pixels de large.

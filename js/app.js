@@ -287,14 +287,32 @@
           <img src="favicon.svg" alt="" width="28" height="28"><span>The New Garden</span>
         </a>
         ${u ? `
-        <nav class="nav" aria-label="Navigation principale">
-          <a href="accueil.html" class="${page === 'accueil' ? 'active' : ''}">Accueil</a>
-          <a href="documents.html" class="${page === 'documents' ? 'active' : ''}">Documents</a>
+        <button type="button" class="hamburger" id="btn-menu" aria-expanded="false" aria-controls="menu-principal">
+          <span class="hamburger-barres" aria-hidden="true"></span>
+          <span class="sr-only">Menu</span>
+        </button>
+        <nav class="nav" id="menu-principal" aria-label="Navigation principale">
+          ${lien('accueil.html', 'Accueil', page === 'accueil')}
+          ${lien('etablissement.html', 'L’établissement', page === 'etablissement')}
+          ${lien('documents.html', 'Documents', page === 'documents')}
           <button type="button" class="nav-btn" id="btn-deconnexion">Déconnexion</button>
         </nav>` : ''}
       </div>`;
     const b = document.getElementById('btn-deconnexion');
     if (b) b.addEventListener('click', deconnecter);
+
+    // Bouton « hamburger » (visible seulement sur téléphone) : ouvre ou ferme le menu.
+    const menu = document.getElementById('btn-menu');
+    if (menu) {
+      menu.addEventListener('click', () => {
+        const ouvert = el.classList.toggle('menu-ouvert');
+        menu.setAttribute('aria-expanded', String(ouvert));
+      });
+    }
+  }
+  // Un lien du menu ; celui de la page en cours est mis en évidence.
+  function lien(href, texteLien, actif) {
+    return `<a href="${href}"${actif ? ' class="active" aria-current="page"' : ''}>${texteLien}</a>`;
   }
 
   function message(type, texteMessage) {

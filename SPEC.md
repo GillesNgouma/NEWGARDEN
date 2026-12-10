@@ -19,11 +19,12 @@ Un point d'entrée unique pour l'école : annonces, notes, absences et documents
 - **Gmail** : messagerie de l'école (adresses existantes), lien seulement
 - **Edunet** : cours et emplois du temps (plateforme externe), lien seulement
 
-## Écrans (3)
+## Écrans (4)
 
 1. **Connexion** : email et mot de passe, puis redirection selon le rôle. Déconnexion depuis tous les écrans.
 2. **Accueil / tableau de bord** : annonces récentes, notes et absences filtrées selon le rôle (saisie pour les enseignants, publication des annonces pour la direction), liens vers Gmail et Edunet.
 3. **Documents** : liste, lecture et téléchargement. La direction peut ajouter, modifier et supprimer.
+4. **L'établissement** : présentation de l'école, réservée aux utilisateurs connectés (tous les rôles). Bandeau, galerie de 6 photos, infos du jour (cantine, événements, changements d'emploi du temps signalés avec un renvoi vers Edunet pour le détail), programme horaire par niveau, formations, coordonnées. Le contenu est modifié à la main dans `data/contenu.js` et les photos dans `images/etablissement/`, pas depuis le site.
 
 ## Données à stocker
 

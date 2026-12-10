@@ -164,7 +164,10 @@ td .actions { margin-top: 0; }
   .card { padding: 16px; border-radius: 10px; }
   h1 { font-size: 1.35rem; }
   .header-inner { padding-top: 8px; padding-bottom: 8px; }
-  .nav { width: 100%; justify-content: space-between; }
+  /* Menu hamburger : le menu est caché tant qu'on n'a pas appuyé sur le bouton */
+  .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 8px; }
+  .menu-ouvert .nav { display: flex; }
+  .nav a, .nav-btn { text-align: left; padding: 12px; }
   .doc .actions { width: 100%; }
   .doc .actions .btn { flex: 1; }
 }
@@ -182,3 +185,112 @@ td .actions { margin-top: 0; }
 .lecteur::backdrop { background: rgba(20, 30, 22, .6); }
 .lecteur-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--bord); }
 .lecteur iframe { flex: 1; width: 100%; border: 0; }
+
+/* ---------- Bouton « hamburger » (affiché seulement sur téléphone) ---------- */
+.hamburger {
+  display: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px;
+  background: none; cursor: pointer;
+}
+.hamburger:hover { background: rgba(255,255,255,.12); }
+/* Les trois barres du bouton : une barre centrale et deux ombres au-dessus et en dessous */
+.hamburger-barres, .hamburger-barres::before, .hamburger-barres::after {
+  display: block; width: 22px; height: 2px; margin: 0 auto; background: #fff; border-radius: 2px; position: relative;
+}
+.hamburger-barres::before, .hamburger-barres::after { content: ""; position: absolute; left: 0; }
+.hamburger-barres::before { top: -7px; }
+.hamburger-barres::after { top: 7px; }
+/* Menu ouvert : les barres forment une croix */
+.menu-ouvert .hamburger-barres { background: transparent; }
+.menu-ouvert .hamburger-barres::before { top: 0; transform: rotate(45deg); }
+.menu-ouvert .hamburger-barres::after { top: 0; transform: rotate(-45deg); }
+
+/* ================= Page « L'établissement » ================= */
+
+/* 1. Bandeau d'accueil avec la photo de la façade en fond.
+   Si la photo manque, on voit simplement le fond vert. */
+.hero {
+  color: #fff;
+  background-color: var(--vert-fonce);
+  background-image: linear-gradient(rgba(20, 35, 25, .55), rgba(20, 35, 25, .55)), url("../images/etablissement/facade.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 90px 0;
+}
+.hero h1 { font-size: 2.4rem; margin-bottom: 8px; }
+.hero p { font-size: 1.15rem; max-width: 620px; margin: 0; }
+
+/* 2. Galerie : 3 colonnes sur ordinateur, 2 sur tablette, 1 sur téléphone */
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+.galerie-item { margin: 0; }
+.galerie-item figcaption { font-size: .9rem; color: var(--gris); margin-top: 6px; }
+.galerie-bouton { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; }
+.galerie-bouton img, .galerie-vide { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; }
+.galerie-bouton img { object-fit: cover; transition: transform .2s; }
+.galerie-bouton:hover img { transform: scale(1.04); }
+.galerie-bouton:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+/* Cadre gris quand la photo est introuvable */
+.galerie-vide {
+  display: grid; place-items: center; background: #e3e6e1; color: var(--gris);
+  font-weight: 600; border: 2px dashed #c4cbc2;
+}
+
+/* Lightbox : la photo agrandie par-dessus la page */
+.lightbox {
+  padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible;
+}
+.lightbox::backdrop { background: rgba(10, 15, 12, .85); }
+.lightbox img { display: block; max-width: 94vw; max-height: 84vh; border-radius: 8px; }
+.lightbox p { color: #fff; text-align: center; margin: 8px 0 0; }
+.lightbox-fermer {
+  position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: #fff; color: var(--texte); font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+
+/* 3. Infos du jour */
+.info { border-top: 1px solid var(--bord); padding: 12px 0; }
+.info:first-child { border-top: 0; padding-top: 0; }
+.info h3 { margin: 6px 0 4px; }
+.info p { margin: 0 0 4px; }
+
+/* 4. Programme scolaire : sections dépliables */
+.niveau { border: 1px solid var(--bord); border-radius: 10px; margin-top: 10px; }
+.niveau summary {
+  cursor: pointer; padding: 12px 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.niveau summary::after { content: "+"; font-size: 1.3rem; color: var(--vert); }
+.niveau[open] summary::after { content: "−"; }
+.niveau[open] summary { border-bottom: 1px solid var(--bord); background: var(--vert-clair); border-radius: 10px 10px 0 0; }
+.niveau summary .muted { margin-left: auto; font-weight: 400; }
+.niveau table { margin: 0; }
+.niveau td, .niveau th { padding-left: 16px; padding-right: 16px; }
+.niveau tfoot th { color: var(--texte); border-bottom: 0; }
+.nombre { text-align: right; white-space: nowrap; }
+
+/* 5. Formations : une carte par formation */
+.formations { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.formation { margin: 0; border-top: 4px solid var(--vert); display: flex; flex-direction: column; }
+.formation p { flex: 1; }
+.formation dl { margin: 0; font-size: .9rem; }
+.formation dt { color: var(--gris); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; }
+.formation dd { margin: 0; font-weight: 600; }
+
+/* 6. Pied de page avec les coordonnées */
+.footer-etablissement { background: var(--vert-fonce); color: #e6efe7; border-top: 0; padding: 28px 0; margin-top: 20px; font-size: .9rem; }
+.footer-etablissement h3 { color: #fff; font-size: 1rem; }
+.footer-etablissement p { margin: 0; }
+.footer-etablissement a { color: #fff; }
+.coordonnees { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+/* Tablette */
+@media (max-width: 860px) {
+  .galerie { grid-template-columns: repeat(2, 1fr); }
+}
+/* Téléphone */
+@media (max-width: 600px) {
+  .hero { padding: 56px 0; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero p { font-size: 1rem; }
+  .galerie { grid-template-columns: 1fr; }
+  .hamburger { display: block; } /* le bouton n'apparaît que sur téléphone */
+  .lightbox-fermer { top: 8px; right: 8px; }
+}

@@ -53,14 +53,47 @@ En haut de [js/app.js](js/app.js), dans `REGLAGES` :
 ## Organisation
 
 ```
-index.html        écran 1 : Connexion
-accueil.html      écran 2 : Accueil / tableau de bord
-documents.html    écran 3 : Documents
-css/style.css     styles (responsive)
-js/app.js         données, connexion, droits, données de démonstration
-js/accueil.js     logique de l'accueil
-js/documents.js   logique des documents
+index.html            écran 1 : Connexion
+accueil.html          écran 2 : Accueil / tableau de bord
+documents.html        écran 3 : Documents
+etablissement.html    écran 4 : L'établissement
+css/style.css         styles (responsive)
+js/app.js             données, connexion, droits, menu, données de démonstration
+js/accueil.js         logique de l'accueil
+js/documents.js       logique des documents
+js/etablissement.js   affichage de la page L'établissement
+data/contenu.js       textes de la page L'établissement (à modifier)
+images/etablissement/ photos de la page L'établissement
 ```
+
+## Modifier la page « L'établissement »
+
+La page est réservée aux utilisateurs connectés. On l'ouvre avec l'onglet « L'établissement » du menu. Sur téléphone, le menu est caché derrière le bouton ☰.
+
+### Les textes
+
+Tous les textes sont dans **[data/contenu.js](data/contenu.js)**. Ouvrez ce fichier avec un éditeur de texte (VS Code par exemple), modifiez-le, enregistrez, puis rechargez la page dans le navigateur. Le fichier contient des commentaires qui expliquent chaque partie :
+
+| Partie | Ce qu'elle contient |
+|---|---|
+| `PRESENTATION` | Le nom de l'école et la phrase du bandeau |
+| `GALERIE` | Les 6 photos : nom du fichier, légende et description (`alt`) |
+| `INFOS_DU_JOUR` | Une info par bloc, avec sa date (`AAAA-MM-JJ`) et son type : `cantine`, `evenement` ou `emploi-du-temps` |
+| `PROGRAMME` | Les niveaux, avec les matières et les heures par semaine |
+| `FORMATIONS` | Une carte par formation : titre, description, durée, diplôme |
+| `COORDONNEES` | Adresse, téléphone, email, horaires d'ouverture |
+
+Pour **ajouter une info du jour**, copiez un bloc `{ ... },` de `INFOS_DU_JOUR`, collez-le à la fin de la liste et changez la date et les textes. La page n'affiche que les infos dont la date est celle du jour. S'il n'y en a aucune, elle affiche « Aucune information particulière aujourd'hui ».
+
+Le détail des emplois du temps reste sur Edunet : une info de type `emploi-du-temps` signale le changement et renvoie vers Edunet.
+
+Si la page reste vide après une modification, il manque sans doute une virgule, un guillemet ou une accolade dans `data/contenu.js`.
+
+### Les photos
+
+Déposez les photos dans **images/etablissement/** avec exactement ces noms : `facade.jpg`, `cour.jpg`, `classe.jpg`, `cdi.jpg`, `cantine.jpg` et `gymnase.jpg`. `facade.jpg` sert aussi de fond au bandeau. Pour changer une photo, remplacez le fichier en gardant le même nom. Tant qu'une photo manque, un cadre gris « Image à venir » s'affiche à sa place.
+
+On peut aussi ouvrir le site avec l'extension **Live Server** de VS Code : clic droit sur `index.html`, puis « Open with Live Server ».
 
 ## Limites importantes
 
